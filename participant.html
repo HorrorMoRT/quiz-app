@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Участник викторины</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Экран участника -->
+        <div id="participant-screen" class="screen active">
+            <div class="container">
+                <div class="header">
+                    <h2>📱 Участник викторины</h2>
+                </div>
+                
+                <div class="participant-registration" id="participant-registration">
+                    <h3>Регистрация участника</h3>
+                    <form onsubmit="registerParticipant(event)">
+                        <div class="form-group">
+                            <label for="participant-name">Имя:</label>
+                            <input type="text" id="participant-name" required placeholder="Введите ваше имя">
+                        </div>
+                        <div class="form-group">
+                            <label for="participant-phone">Телефон:</label>
+                            <input type="tel" id="participant-phone" required placeholder="+7 (999) 123-45-67">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Присоединиться к викторине</button>
+                    </form>
+                </div>
+
+                <div class="participant-quiz" id="participant-quiz" style="display: none;">
+                    <div class="participant-info">
+                        <span>Участник: <strong id="participant-display-name"></strong></span>
+                        <span>Статус: <span id="connection-status">Подключение...</span></span>
+                    </div>
+                    
+                    <div class="question-container">
+                        <div class="question-header">
+                            <span class="question-number">Вопрос 1 из 20</span>
+                            <div class="timer" id="participant-timer">30</div>
+                        </div>
+                        <h3 class="question-text" id="participant-question-text">Ожидание начала викторины...</h3>
+                        <div class="answers" id="participant-answers">
+                            <button class="answer-btn" data-answer="A" onclick="selectAnswer('A')">A) Вариант ответа 1</button>
+                            <button class="answer-btn" data-answer="B" onclick="selectAnswer('B')">B) Вариант ответа 2</button>
+                            <button class="answer-btn" data-answer="C" onclick="selectAnswer('C')">C) Вариант ответа 3</button>
+                            <button class="answer-btn" data-answer="D" onclick="selectAnswer('D')">D) Вариант ответа 4</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="participant.js"></script>
+</body>
+</html>

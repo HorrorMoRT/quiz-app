@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель ведущего</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Экран ведущего -->
+        <div id="host-screen" class="screen active">
+            <div class="container">
+                <div class="header">
+                    <h2>🎮 Панель ведущего</h2>
+                    <div class="qr-code-section">
+                        <button class="btn btn-outline" onclick="showQRCode()">📱 Показать QR-код</button>
+                    </div>
+                </div>
+                
+                <div class="quiz-controls" id="quiz-controls">
+                    <div class="quiz-selector">
+                        <label for="quiz-select">Выберите викторину:</label>
+                        <select id="quiz-select" onchange="loadQuiz()">
+                            <option value="">Выберите викторину...</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="startQuiz()" id="start-btn" disabled>
+                            ▶️ Начать викторину
+                        </button>
+                    </div>
+                </div>
+
+                <div class="quiz-display" id="quiz-display" style="display: none;">
+                    <div class="question-container">
+                        <div class="question-header">
+                            <span class="question-number">Вопрос 1 из 20</span>
+                            <div class="timer" id="timer">30</div>
+                        </div>
+                        <h3 class="question-text" id="question-text">Текст вопроса</h3>
+                        <div class="answers" id="answers">
+                            <button class="answer-btn" data-answer="A">A) Вариант ответа 1</button>
+                            <button class="answer-btn" data-answer="B">B) Вариант ответа 2</button>
+                            <button class="answer-btn" data-answer="C">C) Вариант ответа 3</button>
+                            <button class="answer-btn" data-answer="D">D) Вариант ответа 4</button>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-controls-bottom">
+                        <button class="btn btn-outline" onclick="previousQuestion()" id="prev-btn">← Предыдущий</button>
+                        <button class="btn btn-primary" onclick="nextQuestion()" id="next-btn">Следующий →</button>
+                        <button class="btn btn-danger" onclick="endQuiz()" id="end-btn">Завершить викторину</button>
+                    </div>
+                </div>
+
+                <div class="results-display" id="results-display" style="display: none;">
+                    <h3>🏆 Результаты викторины</h3>
+                    <div class="results-list" id="results-list"></div>
+                    <button class="btn btn-primary" onclick="resetQuiz()">Новая викторина</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QR-код модальное окно -->
+        <div id="qr-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>📱 QR-код для подключения участников</h3>
+                    <button class="close-btn" onclick="hideQRCode()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="qr-container">
+                        <div id="qrcode"></div>
+                        <p>Участники могут подключиться, отсканировав этот QR-код</p>
+                        <p class="url-text">Или перейти по ссылке: <span id="participant-url"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="host.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивная Викторина</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Главное меню -->
+        <div id="main-menu" class="screen active">
+            <div class="container">
+                <h1>🎯 Интерактивная Викторина</h1>
+                <p class="subtitle">Выберите вашу роль для участия в викторине</p>
+                
+                <div class="menu-buttons">
+                    <a href="host.html" class="btn btn-primary">
+                        🎮 Ведущий
+                        <small>Управление викториной и отображение на экране</small>
+                    </a>
+                    <a href="participant.html" class="btn btn-secondary">
+                        📱 Участник
+                        <small>Подключение через мобильное устройство</small>
+                    </a>
+                    <a href="admin.html" class="btn btn-outline">
+                        📝 Управление викторинами
+                        <small>Создание и редактирование викторин</small>
+                    </a>
+                </div>
+                
+                <div class="info-section">
+                    <h3>📋 Как это работает?</h3>
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <div class="info-icon">🎮</div>
+                            <h4>Ведущий</h4>
+                            <p>Запускает викторину, показывает вопросы на экране и управляет процессом</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">📱</div>
+                            <h4>Участники</h4>
+                            <p>Подключаются через QR-код, регистрируются и отвечают на вопросы</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">🏆</div>
+                            <h4>Результаты</h4>
+                            <p>Автоматический подсчет победителей по скорости и правильности</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

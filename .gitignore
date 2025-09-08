@@ -1,0 +1,22 @@
+# Временные файлы
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# IDE файлы
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Логи
+*.log
+npm-debug.log*
+
+# Зависимости (если будут)
+node_modules/
+package-lock.json
+
+# Кэш браузера
+.cache/

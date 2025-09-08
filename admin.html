@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление викторинами</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Управление викторинами -->
+        <div id="quiz-manager" class="screen active">
+            <div class="container">
+                <div class="header">
+                    <h2>📝 Управление викторинами</h2>
+                    <a href="index.html" class="btn btn-outline">← Назад</a>
+                </div>
+                
+                <div class="quiz-manager-content">
+                    <div class="quiz-list">
+                        <h3>Сохраненные викторины</h3>
+                        <div class="quiz-list-container" id="quiz-list-container">
+                            <!-- Список викторин будет загружен динамически -->
+                        </div>
+                        <button class="btn btn-primary" onclick="showQuizEditor()">+ Создать новую викторину</button>
+                    </div>
+                    
+                    <div class="quiz-editor" id="quiz-editor" style="display: none;">
+                        <h3>Редактор викторины</h3>
+                        <form onsubmit="saveQuiz(event)">
+                            <div class="form-group">
+                                <label for="quiz-title">Название викторины:</label>
+                                <input type="text" id="quiz-title" required placeholder="Введите название викторины">
+                            </div>
+                            
+                            <div class="questions-container" id="questions-container">
+                                <!-- Вопросы будут добавлены динамически -->
+                            </div>
+                            
+                            <div class="editor-controls">
+                                <button type="button" class="btn btn-outline" onclick="addQuestion()">+ Добавить вопрос</button>
+                                <button type="submit" class="btn btn-primary">💾 Сохранить викторину</button>
+                                <button type="button" class="btn btn-outline" onclick="cancelEdit()">Отмена</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
